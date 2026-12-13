@@ -1,0 +1,24 @@
+name: Offline checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libzbar0
+          python3 -m venv .venv
+          .venv/bin/pip install pillow playwright
+          .venv/bin/python verify.py
+          .venv/bin/python -m playwright install --with-deps chromium
+          .venv/bin/python test.py
