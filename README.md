@@ -1,30 +1,47 @@
-# SIM Bridge QR • 0.1.0
-Offline call and SMS handoff for two nearby devices. Experimental, Spanish UI. No server, analytics, account or runtime dependencies.
+# SIM Bridge QR · 0.2.0
 
-Open index.html in a browser, choose Llamada or SMS and enter an international number. Scan on your phone. Check the recipient, SIM and message before confirming. Carrier charges may apply. Some readers ignore SMS text. Anyone seeing the QR can read its contents. Never use sensitive messages. This tool cannot access a SIM, receive texts or place unattended calls.
+[Download ZIP / Descargar ZIP](https://github.com/ydielyedoramos5-sys/-sim-bridge-qr/archive/refs/heads/main.zip) · [Report a device test / Registrar prueba](https://github.com/ydielyedoramos5-sys/-sim-bridge-qr/issues/new?template=device.md) · [Automated checks / Pruebas](https://github.com/ydielyedoramos5-sys/-sim-bridge-qr/actions/workflows/checks.yml)
 
-[Download the source ZIP / Descargar ZIP](https://github.com/ydielyedoramos5-sys/-sim-bridge-qr./archive/refs/heads/main.zip) · [Report a device test / Informar de una prueba](https://github.com/ydielyedoramos5-sys/-sim-bridge-qr./issues/new?title=Device%20test%20%2F%20Prueba%20de%20dispositivo)
+## Español
 
-## Guía rápida
-Descomprime el ZIP antes de abrir el archivo.
-Abre index.html en la laptop. Prueba con +1 202 555 0100 y «Sí & tú». Escanea con otro dispositivo y cancela sin enviar. Pulsa Borrar datos. Los acentos ocupan más espacio al codificarse. El límite de 106 bytes incluye el enlace completo. El QR es visible en pantalla y el lector puede guardar su historial.
+Pasa un número o un borrador de SMS de una computadora a un teléfono cercano mediante un QR. La aplicación funciona en un solo archivo, sin conexión, cuenta ni servidor. El teléfono decide qué aplicación abre el enlace. SIM Bridge no accede a la SIM, selecciona la línea ni envía mensajes por sí solo.
 
-## Tests / Pruebas
-Linux, Node 18+, Python 3, libzbar0. Run from this directory.
+### Prueba de un minuto
+
+1. Descarga y descomprime el ZIP. Abre **index.html** en el navegador de la computadora.
+2. Pulsa **Probar con un ejemplo**. El ejemplo reemplaza el contenido de los campos.
+3. Escanea el QR con otro móvil. Comprueba que el número sea +1 202 555 0100 y que el texto sea **Sí & tú**.
+4. Cancela sin enviar. Pulsa **Borrar datos** y registra el resultado en el enlace de arriba, incluso si el lector solo mostró texto.
+
+El QR queda a la vista y el lector podría guardar el historial. Usa solo datos ficticios en informes públicos. Para uso real, revisa destinatario, mensaje y línea antes de confirmar. Pueden aplicarse tarifas. El límite de 106 bytes incluye el enlace y el texto codificado.
+
+## English
+
+Move a number or short SMS draft from a computer to a nearby phone using an offline QR code. Open the extracted **index.html**, select **English**, then **Try a sample**. This replaces the current fields. Scan with a phone, check +1 202 555 0100 and **Sí & tú**, then cancel without sending. Clear the fields and report the result above.
+
+The phone handles calls and messages. The page cannot access a SIM or select a line. Verify the recipient, text and line before confirming. Carrier charges may apply. Anyone nearby can read the QR and scanners may keep a history. Use fictional data only in public reports. The encoded URI must fit in 106 bytes.
+
+## Verification / Verificación
+
+| Scope / Alcance | Evidence / Evidencia |
+| --- | --- |
+| QR encoder / Codificador | 89 ZBar round trips including accents, emoji and boundary lengths. 107-byte input rejected. |
+| Offline Chromium / Navegador sin conexión | [Run history / Historial](https://github.com/ydielyedoramos5-sys/-sim-bridge-qr/actions/workflows/checks.yml) |
+| Android and iOS cameras / Cámaras físicas | Pending reports / Pendiente de pruebas reales |
+
+Linux with Node 18+, Python 3 and libzbar0. Run in the project folder.
 
     python -m pip install pillow playwright
     python verify.py
-    python -m playwright install chromium
+    python -m playwright install --with-deps chromium
     python test.py
 
-**Encoder results / Resultados del codificador** — 89 QR payloads decoded exactly by ZBar, plus rejection of a 107-byte input. Cases cover a phone number, accented text, emoji, reserved characters and every ASCII draft length from 0 to 84 bytes for the sample number.
+## Changes and roadmap / Cambios y próximos pasos
 
-ZBar recuperó los 89 contenidos sin cambios. El codificador rechazó el caso de 107 bytes. Falta validar el comportamiento de las cámaras y las aplicaciones de mensajes en teléfonos reales.
+- **0.2.0** · English and Spanish, sample SMS and automated checks. Interfaz bilingüe, SMS de ejemplo y pruebas automáticas.
+- **0.1.0** · Offline call and SMS QR codes. Códigos QR sin conexión para llamadas y SMS.
+- **Next / Próximo** · Reproduce scanner differences on Android and iOS. Documentar diferencias entre lectores y corregir fallos reproducibles.
 
- test.py exercises the offline UI in Chromium. Neither test establishes compatibility with a physical device.
+Contributions welcome. Include a regression test with fixes. Para colaborar, describe el fallo, aporta pasos para reproducirlo y añade una prueba al corregirlo.
 
-## Contribute / Colabora
-Report OS, camera app, browser and whether the number and text survived. Use fictional data. Include a regression test for code changes.
-Indica sistema, cámara, navegador y si se conservaron el número y el texto. Evita capturas con datos personales.
-
-Next milestone / Próxima meta: document Android and iOS results with consent, improve SMS interoperability and add an English interface.
+[MIT](LICENSE)
