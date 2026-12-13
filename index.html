@@ -3,15 +3,16 @@
 <title>SIM Bridge · QR</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:5vh 5%;max-width:970px;background:#eff3ef;color:#103631;font:16px system-ui}header,nav{display:flex;align-items:center;gap:10px}header{justify-content:space-between}strong{font-size:21px}strong:before{content:"◩";color:#00846b;margin-right:9px}small{letter-spacing:2px;font-size:11px}main{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:24px;overflow:hidden;margin:32px 0}section,article{padding:clamp(20px,4vw,44px)}article{text-align:center;background:#103631;color:white;display:grid;justify-items:center;align-content:center;gap:15px}button,input,textarea,a{font:inherit;padding:12px;border-radius:11px;border:1px solid #cadbd6;background:white;color:inherit}button,a{cursor:pointer;font-weight:600}nav button,input,textarea{width:100%}button[aria-pressed=true],a{background:#106855;color:white;text-decoration:none}label{display:block;margin:20px 0 7px}canvas{width:min(100%,270px);border-radius:12px}p{line-height:1.5;margin:0}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-1.5px}footer{line-height:1.6}#status{overflow-wrap:anywhere;max-width:260px}textarea{resize:vertical}@media(max-width:700px){main{grid-template-columns:1fr}body{padding-top:24px}}
+[hidden]{display:none!important}section,article{min-width:0}header{flex-wrap:wrap}#lang,#demo{color:#106855}#demo{margin-top:10px}#status{max-width:100%}#empty{font-size:56px;color:#98efd0}textarea{max-width:100%}button{cursor:pointer}button:hover{border-color:#106855}
 </style>
-<header><strong>SIM Bridge</strong><small>QR / 0.1.0</small></header>
+<header><strong>SIM Bridge</strong><small>QR / 0.2.0</small><button id="lang" lang="en">English</button></header>
 <h1>Del navegador a tu móvil</h1>
 <main><section><nav><button id="call" aria-pressed="true">Llamada</button><button id="sms" aria-pressed="false">SMS</button></nav>
 <label for="phone">Número internacional</label><input id="phone" type="tel" autocomplete="off" placeholder="+53 XXXX XXXX">
-<div id="extra" hidden><label for="bodyText">Mensaje breve</label><textarea id="bodyText" rows=3></textarea></div>
+<div id="extra" hidden><label for="bodyText">Mensaje breve</label><textarea id="bodyText" maxlength="500" autocomplete="off" rows=3></textarea></div>
 <p id="hint" aria-live="polite" style="margin:16px 0"></p>
-<button id="reset">Borrar datos</button></section>
-<article><canvas hidden width=450 height=450 aria-label="Código QR"></canvas><p id="status"></p><a hidden id="open">Abrir en este móvil</a></article></main>
+<button id="reset">Borrar datos</button> <button id="demo">Probar con un ejemplo</button></section>
+<article><span id="empty" aria-hidden="true">▦</span><canvas hidden width=450 height=450 aria-label="Código QR"></canvas><p id="status" aria-live="polite"></p><a hidden id="open">Abrir en este móvil</a></article></main>
 <footer>Escanea el QR con la cámara del otro móvil. Revisa el número, el texto y la SIM antes de confirmar. Si el lector omite el mensaje, cópialo manualmente. Tu operador puede cobrar la llamada o el SMS. Quien vea el QR podrá leer sus datos.</footer>
 <script>
 // QR Model 2, version 5-L, byte mode, mask 0. One RS block.
@@ -59,21 +60,47 @@ function matrix(uri){
  return m
 }
 const el=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-let message=false
+let message=false, english=false
+const tr=(es,en)=>english?en:es
+const labels={
+ 'h1':'From browser to phone',
+ '#call':'Call',
+ 'label[for=phone]':'International number',
+ 'label[for=bodyText]':'Short message',
+ '#reset':'Clear data',
+ '#demo':'Try a sample',
+ '#open':'Open on this phone',
+ 'footer':'Scan with the other phone. Check the number, message and SIM before confirming. Some readers omit the message. Carrier fees may apply. Anyone who sees this QR can read its contents.'
+}
+const original=Object.fromEntries(Object.keys(labels).map(k=>[k,document.querySelector(k).textContent]))
+el('lang').onclick=()=>{
+ english=!english
+ document.documentElement.lang=tr('es','en')
+ el('lang').lang=tr('en','es')
+ el('lang').textContent=tr('English','Español')
+ for(const key of Object.keys(labels))document.querySelector(key).textContent=english?labels[key]:original[key]
+ canvas.setAttribute('aria-label',tr('Código QR','QR code'))
+ update()
+}
+el('demo').onclick=()=>{
+ el('phone').value='+1 202 555 0100'
+ el('bodyText').value='Sí & tú'
+ el('sms').click()
+}
 function update(){
  const n=el('phone').value.replace(/[ ()-]/g,'')
  const a=el('open')
- canvas.hidden=a.hidden=true;a.removeAttribute('href');ctx.clearRect(0,0,450,450)
- el('status').textContent='Aquí aparecerá tu QR'
- el('hint').textContent='Incluye el signo + y el código del país.'
+ el('empty').hidden=false;canvas.hidden=a.hidden=true;a.removeAttribute('href');ctx.clearRect(0,0,450,450)
+ el('status').textContent=tr('Aquí aparecerá tu QR','Your QR will appear here')
+ el('hint').textContent=tr('Incluye el signo + y el código del país.','Include + and the country code.')
  if(!/^\+[1-9]\d{6,14}$/.test(n))return
  const uri=message?'sms:'+n+'?body='+encodeURIComponent(el('bodyText').value):'tel:'+n
- if(uri.length>106){el('hint').textContent='Acorta el mensaje. Sobran '+(uri.length-106)+' bytes codificados.';return}
- el('hint').textContent=message?(106-uri.length)+' bytes disponibles tras codificar.':'Comprueba el número antes de marcar.'
+ if(uri.length>106){el('hint').textContent=tr('Acorta el mensaje. Sobran ','Shorten the message by ')+(uri.length-106)+tr(' bytes codificados.',' encoded bytes.');return}
+ el('hint').textContent=message?(106-uri.length)+tr(' bytes disponibles tras codificar.',' encoded bytes remaining.'):tr('Comprueba el número antes de marcar.','Check the number before dialing.')
  ctx.fillStyle='white';ctx.fillRect(0,0,450,450);ctx.fillStyle='black'
  matrix(uri).forEach((row,y)=>row.forEach((v,x)=>{if(v)ctx.fillRect(40+x*10,40+y*10,10,10)}))
- el('status').textContent=(message?'SMS · ':'Llamada · ')+n
- a.href=uri;canvas.hidden=a.hidden=false
+ el('status').textContent=(message?'SMS · ':tr('Llamada · ','Call · '))+n
+ el('empty').hidden=true;a.href=uri;canvas.hidden=a.hidden=false
 }
 for(const id of ['sms','call'])el(id).onclick=()=>{
  message=id==='sms';el('extra').hidden=!message
@@ -83,3 +110,4 @@ for(const id of ['sms','call'])el(id).onclick=()=>{
 el('reset').onclick=()=>{el('phone').value=el('bodyText').value='';update()}
 document.oninput=update;update()
 </script></html>
+
