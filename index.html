@@ -1,0 +1,85 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>SIM Bridge · QR</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:5vh 5%;max-width:970px;background:#eff3ef;color:#103631;font:16px system-ui}header,nav{display:flex;align-items:center;gap:10px}header{justify-content:space-between}strong{font-size:21px}strong:before{content:"◩";color:#00846b;margin-right:9px}small{letter-spacing:2px;font-size:11px}main{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:24px;overflow:hidden;margin:32px 0}section,article{padding:clamp(20px,4vw,44px)}article{text-align:center;background:#103631;color:white;display:grid;justify-items:center;align-content:center;gap:15px}button,input,textarea,a{font:inherit;padding:12px;border-radius:11px;border:1px solid #cadbd6;background:white;color:inherit}button,a{cursor:pointer;font-weight:600}nav button,input,textarea{width:100%}button[aria-pressed=true],a{background:#106855;color:white;text-decoration:none}label{display:block;margin:20px 0 7px}canvas{width:min(100%,270px);border-radius:12px}p{line-height:1.5;margin:0}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-1.5px}footer{line-height:1.6}#status{overflow-wrap:anywhere;max-width:260px}textarea{resize:vertical}@media(max-width:700px){main{grid-template-columns:1fr}body{padding-top:24px}}
+</style>
+<header><strong>SIM Bridge</strong><small>QR / 0.1.0</small></header>
+<h1>Del navegador a tu móvil</h1>
+<main><section><nav><button id="call" aria-pressed="true">Llamada</button><button id="sms" aria-pressed="false">SMS</button></nav>
+<label for="phone">Número internacional</label><input id="phone" type="tel" autocomplete="off" placeholder="+53 XXXX XXXX">
+<div id="extra" hidden><label for="bodyText">Mensaje breve</label><textarea id="bodyText" rows=3></textarea></div>
+<p id="hint" aria-live="polite" style="margin:16px 0"></p>
+<button id="reset">Borrar datos</button></section>
+<article><canvas hidden width=450 height=450 aria-label="Código QR"></canvas><p id="status"></p><a hidden id="open">Abrir en este móvil</a></article></main>
+<footer>Escanea el QR con la cámara del otro móvil. Revisa el número, el texto y la SIM antes de confirmar. Si el lector omite el mensaje, cópialo manualmente. Tu operador puede cobrar la llamada o el SMS. Quien vea el QR podrá leer sus datos.</footer>
+<script>
+// QR Model 2, version 5-L, byte mode, mask 0. One RS block.
+function matrix(uri){
+ const bytes=[...new TextEncoder().encode(uri)]
+ if(bytes.length>106) throw Error('capacity')
+ const bits=[]
+ function push(n,len){for(let i=len-1;i>=0;i--) bits.push(n>>i&1)}
+ push(4,4);push(bytes.length,8);bytes.forEach(b=>push(b,8));push(0,4)
+ const data=[]
+ for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2))
+ for(let i=0;data.length<108;i++)data.push(i%2?17:236)
+ function mul(a,b){let v=0;while(b){if(b&1)v^=a;b>>=1;a=(a<<1)^((a&128)?285:0)}return v}
+ let g=[1],root=1
+ for(let i=0;i<26;i++){
+  g=[...g,0].map((v,j)=>v^mul(g[j-1]||0,root));root=mul(root,2)
+ }
+ let rem=Array(26).fill(0)
+ for(const b of data){
+  const f=b^rem.shift();rem.push(0);rem=rem.map((v,j)=>v^mul(g[j+1],f))
+ }
+ bits.length=0;[...data,...rem].forEach(b=>push(b,8))
+ const m=Array.from({length:37},()=>Array(37).fill(null))
+ for(let i=0;i<37;i++)m[i][6]=m[6][i]=!(i%2)
+ for(const [x,y,r] of [[3,3,4],[33,3,4],[3,33,4],[30,30,2]])
+ for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){
+  const d=Math.max(Math.abs(i),Math.abs(j))
+  if(m[y+i]&&x+j>=0&&x+j<37)m[y+i][x+j]=r===4?d===3||d<2:d!==1
+ }
+ for(let i=0;i<15;i++){
+  const v=0x77c4>>i&1
+  if(i<8)m[i<6?i:i+1][8]=m[8][36-i]=v
+  else m[8][i===8?7:14-i]=m[22+i][8]=v
+ }
+ m[29][8]=1
+ let k=0,up=true
+ for(let c=36;c>0;c-=2){
+  if(c===6)c--
+  for(let j=0;j<37;j++)for(let x=c;x>=c-1;x--){
+   const y=up?36-j:j
+   if(m[y][x]===null)m[y][x]=(bits[k++]||0)^((x+y+1)%2)
+  }
+  up=!up
+ }
+ return m
+}
+const el=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+let message=false
+function update(){
+ const n=el('phone').value.replace(/[ ()-]/g,'')
+ const a=el('open')
+ canvas.hidden=a.hidden=true;a.removeAttribute('href');ctx.clearRect(0,0,450,450)
+ el('status').textContent='Aquí aparecerá tu QR'
+ el('hint').textContent='Incluye el signo + y el código del país.'
+ if(!/^\+[1-9]\d{6,14}$/.test(n))return
+ const uri=message?'sms:'+n+'?body='+encodeURIComponent(el('bodyText').value):'tel:'+n
+ if(uri.length>106){el('hint').textContent='Acorta el mensaje. Sobran '+(uri.length-106)+' bytes codificados.';return}
+ el('hint').textContent=message?(106-uri.length)+' bytes disponibles tras codificar.':'Comprueba el número antes de marcar.'
+ ctx.fillStyle='white';ctx.fillRect(0,0,450,450);ctx.fillStyle='black'
+ matrix(uri).forEach((row,y)=>row.forEach((v,x)=>{if(v)ctx.fillRect(40+x*10,40+y*10,10,10)}))
+ el('status').textContent=(message?'SMS · ':'Llamada · ')+n
+ a.href=uri;canvas.hidden=a.hidden=false
+}
+for(const id of ['sms','call'])el(id).onclick=()=>{
+ message=id==='sms';el('extra').hidden=!message
+ for(const key of ['sms','call'])el(key).setAttribute('aria-pressed',key===id)
+ update()
+}
+el('reset').onclick=()=>{el('phone').value=el('bodyText').value='';update()}
+document.oninput=update;update()
+</script></html>
