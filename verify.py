@@ -22,8 +22,27 @@ def decode(m):
     z.zbar_image_destroy(im)
     z.zbar_image_scanner_destroy(sc)
     return result
-code=open('index.html').read().split('<script>')[1].split('const el=')[0]
-for uri in ['tel:+12025550100','sms:+12025550100?body=S%C3%AD%20%26%20t%C3%BA','sms:+12025550100?body='+'A'*84]:
-    m=json.loads(subprocess.check_output(['node','-e',code+'console.log(JSON.stringify(matrix('+json.dumps(uri)+')))']))
-    assert decode(m)==uri
-    print('OK',len(uri))
+
+if __name__ == "__main__":
+    from pathlib import Path
+    html = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
+    encoder = html.split("<script>")[1].split("const el=")[0]
+    prefix = "sms:+12025550100?body="
+    cases = ["tel:+12025550100", prefix + "S%C3%AD%20%26%20t%C3%BA",
+             prefix + "%F0%9F%93%B1", prefix + "%23%3F%26%2B%0A"]
+    cases.extend(prefix + "A" * n for n in range(107 - len(prefix)))
+    checks = """
+    const cases = JSON.parse(require('fs').readFileSync(0, 'utf8'))
+    let rejected = false
+    try { matrix('A'.repeat(107)) }
+    catch (e) { rejected = e.message === 'capacity' }
+    if (!rejected) throw Error('107-byte payload accepted')
+    console.log(JSON.stringify(cases.map(matrix)))
+    """
+    output = subprocess.check_output(["node", "-e", encoder + checks],
+                                     input=json.dumps(cases).encode())
+    matrices = json.loads(output)
+    assert len(matrices) == len(cases)
+    for uri, grid in zip(cases, matrices):
+        assert decode(grid) == uri, uri
+    print(f"PASS: {len(cases)} QR round trips and overflow rejection")
