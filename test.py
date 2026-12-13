@@ -42,5 +42,16 @@ with sync_playwright() as pw:
     p.click('#reset')
     assert not p.input_value('#phone') and not p.input_value('#bodyText')
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    p.click("#lang")
+    assert p.locator("html").get_attribute("lang")=="en"
+    p.click("#demo")
+    assert decode(p)=="sms:+12025550100?body=S%C3%AD%20%26%20t%C3%BA"
+    p.click("#lang")
+    assert p.input_value("#bodyText")=="Sí & tú"
+    p.click("#call")
+    assert decode(p)=="tel:+12025550100"
+    p.click("#reset")
+    assert p.is_hidden("canvas") and not p.get_attribute("#open","href")
     b.close()
     print('OK')
+
