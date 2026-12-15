@@ -1,0 +1,29 @@
+test_empty (test_checkpoint.CheckpointTests.test_empty) ... ok
+test_modified_checkpoint (test_checkpoint.CheckpointTests.test_modified_checkpoint) ... ok
+test_new_event_requires_new_checkpoint (test_checkpoint.CheckpointTests.test_new_event_requires_new_checkpoint) ... ok
+test_old_checkpoint_replay_limitation (test_checkpoint.CheckpointTests.test_old_checkpoint_replay_limitation) ... ok
+test_tail (test_checkpoint.CheckpointTests.test_tail) ... ok
+test_valid (test_checkpoint.CheckpointTests.test_valid) ... ok
+test_wrong_key (test_checkpoint.CheckpointTests.test_wrong_key) ... ok
+test_wrong_project (test_checkpoint.CheckpointTests.test_wrong_project) ... ok
+test_duplicate_restart (test_persistence.PersistenceTests.test_duplicate_restart) ... ok
+test_identity (test_persistence.PersistenceTests.test_identity) ... ok
+test_middle_deletion (test_persistence.PersistenceTests.test_middle_deletion) ... ok
+test_restart (test_persistence.PersistenceTests.test_restart) ... ok
+test_rollback (test_persistence.PersistenceTests.test_rollback) ... ok
+test_tail_deletion_limitation (test_persistence.PersistenceTests.test_tail_deletion_limitation) ... ok
+test_tamper (test_persistence.PersistenceTests.test_tamper) ... ok
+test_wrong_key (test_persistence.PersistenceTests.test_wrong_key) ... ok
+test_create (test_studio.Tests.test_create) ... ok
+test_disable (test_studio.Tests.test_disable) ... ok
+test_duplicate (test_studio.Tests.test_duplicate) ... ok
+test_early_activation (test_studio.Tests.test_early_activation) ... ok
+test_install (test_studio.Tests.test_install) ... ok
+test_log (test_studio.Tests.test_log) ... ok
+test_tamper (test_studio.Tests.test_tamper) ... ok
+test_validate (test_studio.Tests.test_validate) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.083s
+
+OK

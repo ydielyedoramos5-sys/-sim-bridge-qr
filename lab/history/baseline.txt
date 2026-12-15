@@ -1,0 +1,13 @@
+test_create (test_studio.Tests.test_create) ... ok
+test_disable (test_studio.Tests.test_disable) ... ok
+test_duplicate (test_studio.Tests.test_duplicate) ... ok
+test_early_activation (test_studio.Tests.test_early_activation) ... ok
+test_install (test_studio.Tests.test_install) ... ok
+test_log (test_studio.Tests.test_log) ... ok
+test_tamper (test_studio.Tests.test_tamper) ... ok
+test_validate (test_studio.Tests.test_validate) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

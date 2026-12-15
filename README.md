@@ -45,3 +45,9 @@ Linux with Node 18+, Python 3 and libzbar0. Run in the project folder.
 Contributions welcome. Include a regression test with fixes. Para colaborar, describe el fallo, aporta pasos para reproducirlo y añade una prueba al corregirlo.
 
 [MIT](LICENSE)
+
+## SIM Bridge Lab / Studio v0.0.6
+
+Laboratorio independiente de simulación sintética, con 32 pruebas automatizadas. No modifica SIM Bridge QR ni genera eSIM reales. / Independent synthetic simulation lab with 32 automated tests. Does not change SIM Bridge QR or generate real eSIMs.
+
+[Lab documentation / Documentación del laboratorio](lab/README.md) · [Changelog / Historial](lab/CHANGELOG.md)
