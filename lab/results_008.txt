@@ -1,0 +1,6 @@
+Python 3.13.5
+Command: python -m unittest discover -v
+Recovered v0.0.7 baseline: 40 tests, 0.174 s, OK.
+v0.0.8: 48 tests, 0.135 s, OK.
+Eight new tests cover Consumer v2.7, Consumer v3.1 and IoT v1.3 pair references, mixed-generation rejection, unknown tracks and copy safety.
+No pySim/SAIP/DER execution, physical eUICC test or network access.
