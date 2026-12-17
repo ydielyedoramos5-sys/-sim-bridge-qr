@@ -1,4 +1,10 @@
 # Changelog
+
+## 0.0.9 — 2026-12-17
+- Added research note 009 with verified GSMA/ETSI references, pySim/SAIP workflow and Osmo-SMDP+ security limitations.
+- Defined SBL-EXP-006 as a read-only, offline reproducible experiment; not yet executed.
+- Clarified that the previous 48/48 result is historical; no fresh local rerun was possible in this environment.
+
 ## 0.0.8 — 2026-12-16
 - Added informational GSMA version matrix for Consumer v2.7, Consumer v3.1 and IoT v1.3.
 - Added eight version-pair/input tests.
