@@ -1,0 +1,8 @@
+SIM Bridge Lab v0.0.10 — local verification
+Python 3.13.5
+48 baseline tests rerun + 11 synthetic DER inspector tests
+Total: 59 tests
+Result: OK
+Elapsed: 0.231 seconds
+Fixture: 30 03 02 01 01 (synthetic DER SEQUENCE/INTEGER; not SAIP/eSIM profile)
+No pySim, saip-tool, Osmo-SMDP+, physical eUICC or mobile network tests.
