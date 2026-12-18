@@ -1,5 +1,3 @@
-# Changelog
-
 ## 0.0.10 — 2026-12-18
 - Added bounded, read-only generic DER TLV structural inspector for synthetic fixtures.
 - Added 11 parser-boundary tests; full suite: 59/59.
