@@ -20,7 +20,7 @@ La documentación upstream lo describe como proof-of-concept de I+D, no producci
 El inspector solo reconoce límites TLV; no decodifica semántica de Profile Elements, no valida árboles SAIP, no procesa certificados y no modifica archivos. El siguiente paso será implementar un adaptador de `saip-tool.py` de solo lectura cuando pySim esté fijado e instalado, y probarlo sobre fixture TS.48 oficial con hash/licencia registrados.
 
 ## Reproducibilidad
-Desde `lab/`: `python -m unittest discover -v`. Entorno observado: Python 3.13.5. 59 tests, OK, 0.231 s. Fixture sintético: `30 03 02 01 01` (SEQUENCE que contiene INTEGER 1), no un perfil eSIM.
+Desde `lab/`: `python -m unittest discover -v`. Entorno observado: Python 3.13.5. 59 tests, OK, 0.185 s. Fixture sintético: `30 03 02 01 01` (SEQUENCE que contiene INTEGER 1), no un perfil eSIM.
 
 ## UICC/eUICC y colaboración
 La UICC expone servicios y aplicaciones al terminal mediante la interfaz normalizada; la eUICC añade entorno de confianza y gestión de perfiles remotos. La descarga autorizada consumer RSP depende de LPA, eUICC, SM-DP+ y PKI compatibles. SIM Bridge Studio puede aspirar a orquestación, inventario y auditoría, no a emitir credenciales de operador. Una migración de SIM física a eSIM requerirá reemisión autorizada del operador, consentimiento del abonado, eUICC compatible, proceso de reversión y acuerdos de seguridad. No se contactó operador.
