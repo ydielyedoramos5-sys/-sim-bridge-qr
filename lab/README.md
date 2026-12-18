@@ -3,7 +3,7 @@
 ## Español
 Laboratorio educativo offline de identidades sintéticas, auditoría y análisis estructural DER limitado. Separado de SIM Bridge QR 0.2.0; la aplicación original no se modifica.
 
-Ejecutar desde este directorio: `python -m unittest discover -v`. En esta revisión local se ejecutaron **59 pruebas correctas** en Python 3.13.5 (0.231 s). Consulte [README 0.0.10](README_010.md), [investigación 010](RESEARCH_010.md), [resultados](results_010.txt) y [CHANGELOG](CHANGELOG.md).
+Ejecutar desde este directorio: `python -m unittest discover -v`. En esta revisión local se ejecutaron **59 pruebas correctas** en Python 3.13.5 (0.185 s). Consulte [README 0.0.10](README_010.md), [investigación 010](RESEARCH_010.md), [resultados](results_010.txt) y [CHANGELOG](CHANGELOG.md).
 
 `der_inspector.py` solo inspecciona un TLV DER sintético. No es parser SAIP ni validador ASN.1 por esquema. No genera perfiles instalables, no integra pySim/Osmo-SMDP+, no accede a redes móviles ni usa credenciales comerciales.
 
