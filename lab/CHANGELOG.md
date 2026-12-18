@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.10 — 2026-12-18
+- Added bounded, read-only generic DER TLV structural inspector for synthetic fixtures.
+- Added 11 parser-boundary tests; full suite: 59/59.
+- Updated GSMA/TCA findings and clarified Osmo-SMDP+ security limitations.
+- Explicitly distinguishes generic DER checks from SAIP/schema validation.
+
+# Changelog
+
 ## 0.0.9 — 2026-12-17
 - Added research note 009 with verified GSMA/ETSI references, pySim/SAIP workflow and Osmo-SMDP+ security limitations.
 - Defined SBL-EXP-006 as a read-only, offline reproducible experiment; not yet executed.
@@ -14,3 +22,4 @@
 - Added synthetic profile metadata contract and deterministic SHA-256 manifest.
 ## 0.0.6 — 2026-12-14
 - Added authenticated aggregate reporting.
+
