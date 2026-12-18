@@ -3,7 +3,7 @@
 ## Español
 Añade `der_inspector.py`, un inspector DER TLV genérico de solo lectura para bytes sintéticos. Rechaza longitudes indefinidas/no mínimas, datos truncados, tags de alta numeración malformados y bytes sobrantes. No es un parser SAIP, validador ASN.1 por esquema ni herramienta de aprovisionamiento.
 
-Ejecutar `python -m unittest discover -v` desde `lab/`. Esta ejecución local: 59/59 en Python 3.13.5, 0.231 s. Ver `RESEARCH_010.md`.
+Ejecutar `python -m unittest discover -v` desde `lab/`. Esta ejecución local: 59/59 en Python 3.13.5, 0.185 s. Ver `RESEARCH_010.md`.
 
 No se instaló pySim ni se procesó un perfil TS.48 real. Sin tarjeta/eUICC física, red privada móvil, operador ni SIM comercial.
 
