@@ -1,0 +1,23 @@
+test_empty ... ok
+test_modified_checkpoint ... ok
+test_new_event_requires_new_checkpoint ... ok
+test_old_checkpoint_replay_limitation ... ok
+test_tail ... ok
+test_valid ... ok
+test_wrong_key ... ok
+test_wrong_project ... ok
+test_der_inspector: 16 tests OK
+test_metadata: 8 tests OK
+test_persistence: 8 tests OK
+test_report: 8 tests OK
+test_standards: 8 tests OK
+test_studio: 8 tests OK
+
+----------------------------------------------------------------------
+Ran 64 tests in 0.367s
+
+OK
+
+Recorded environment: Python 3.13.5
+Command: python -m unittest discover -v
+All fixtures were synthetic. No pySim, SAIP package, physical eUICC or mobile network was used.
