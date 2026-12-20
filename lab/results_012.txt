@@ -1,0 +1,13 @@
+SIM Bridge Lab 0.0.12 — resultados locales
+Fecha: 2026-12-20
+Python: 3.13
+Comando: python -m unittest discover -v
+Resultado: 71 tests, OK
+Duración: 0.259 s
+
+Desglose:
+- Suite heredada 0.0.11: 64 pruebas correctas.
+- test_asn1_oid.py: 7 pruebas correctas.
+- Total: 71/71.
+
+Trazabilidad: la primera ejecución del test OID detectó un vector incorrecto (81 00 codifica 2.48). Se corrigió a 81 01 para el caso 2.49 y se repitió toda la suite. No es prueba de conformidad GSMA/SAIP ni prueba física.
