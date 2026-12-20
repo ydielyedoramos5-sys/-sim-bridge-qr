@@ -23,3 +23,10 @@
 - Added eight version-pair/input tests.
 - Added bilingual release notes and research note 008.
 - Clarified that no SAIP/DER parser, pySim integration, RSP server or physical eUICC testing exists.
+
+## 0.0.12 — 2026-12-20
+- Added bounded ASN.1 OBJECT IDENTIFIER content decoder with base-128 arc handling.
+- Added seven OID tests, including malformed, truncated, non-minimal and resource-limit cases.
+- Full local suite: 71/71 on Python 3.13.
+- Updated GSMA status review: Consumer SGP.22 v2.7, Consumer v3.1, IoT SGP.32 v1.3, SGP.14 v2.3 and SGP.41 IFPP v1.0.
+- Clarified that generic DER/OID helpers are not SAIP/schema/conformance validation.
