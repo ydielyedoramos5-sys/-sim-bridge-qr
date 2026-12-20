@@ -1,9 +1,9 @@
-SIM Bridge Lab 0.0.12 — resultados locales
+SIM Bridge Lab 0.0.12 — resultados de verificación
 Fecha: 2026-12-20
 Python: 3.13
 Comando: python -m unittest discover -v
-Resultado: 71 tests, OK
-Duración: 0.259 s
+Resultado final en paquete limpio: 71 tests, OK
+Duración de la verificación del paquete: 0.371 s
 
 Desglose:
 - Suite heredada 0.0.11: 64 pruebas correctas.
