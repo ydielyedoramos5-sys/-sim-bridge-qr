@@ -30,3 +30,11 @@
 - Full local suite: 71/71 on Python 3.13.
 - Updated GSMA status review: Consumer SGP.22 v2.7, Consumer v3.1, IoT SGP.32 v1.3, SGP.14 v2.3 and SGP.41 IFPP v1.0.
 - Clarified that generic DER/OID helpers are not SAIP/schema/conformance validation.
+
+
+## 0.0.13 — 2026-12-21
+- Añadido `sample_manifest.py` para manifiestos de muestras autorizadas.
+- Añadidas 9 pruebas de hash, trazabilidad, límites y no instalación/inspección.
+- Actualizada investigación: ETSI TS 102 221 V18.4.0, GSMA AN-2025-07 y SGP.27.
+- Suite completa: 80/80.
+- Sin parser SAIP ni integración pySim.
