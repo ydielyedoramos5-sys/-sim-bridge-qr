@@ -1,0 +1,9 @@
+SIM Bridge Lab 0.0.13 — resultados de verificación
+Fecha: 2026-12-21
+Python: 3.13
+Comando: python -m unittest discover -v
+Resultado: 80 tests, OK
+Duración: 0.167 s
+Suite anterior 0.0.12: 71/71
+Nuevas pruebas sample_manifest: 9/9
+Tipo: fixtures sintéticas locales; no SAIP, no eUICC física, no red celular.
