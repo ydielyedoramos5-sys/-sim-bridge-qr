@@ -19,3 +19,8 @@ Offline educational lab for synthetic identities, audit records and bounded DER/
 Python 3.13: `python -m unittest discover -v` — 71 tests passed in 0.259 s in the recorded run. See `results_012.txt` and `RESEARCH_012.md`.
 
 The DER/OID utilities are deliberately limited. They are not a SAIP parser, full ASN.1 schema validator, GSMA profile validator or provisioning tool. No functional pySim/saip-tool or Osmo-SMDP+ integration exists. Synthetic/offline fixtures only.
+
+
+### 0.0.13 — Evidence manifest
+
+El laboratorio registra procedencia, base de autorización, tamaño y SHA-256 de una muestra autorizada sin analizar ni instalar su contenido. Consulte `RESEARCH_013.md` y `results_013.txt`. Es trazabilidad de evidencia, no validación SAIP.
